@@ -1,0 +1,93 @@
+[
+  {
+    "title": "How to achieve product-market fit",
+    "content": "This week, I'm diving deep into product-market fit - the holy grail every startup is chasing.\n\n**What is product-market fit?**\n\nPMF happens when you're in a good market with a product that can satisfy that market. But here's what most people get wrong - it's not binary. It's more like a spectrum.\n\n**The signals I look for:**\n• Net Promoter Score >50\n• Organic growth rate >20% month-over-month  \n• <2% monthly churn for B2B SaaS\n• Support ticket volume decreasing relative to user base\n• Word-of-mouth referrals increasing\n\n**The Sean Ellis test:**\nSurvey your users: \"How would you feel if you could no longer use this product?\"\nIf >40% say \"very disappointed,\" you're on the right track.\n\n**What doesn't work:**\n- Looking for a single magic metric\n- Confusing growth with PMF (you can grow without PMF)\n- Ignoring qualitative feedback from users\n\n**My framework:**\n1. Talk to users constantly (at least 5 per week)\n2. Track leading indicators, not just vanity metrics\n3. Focus on retention before acquisition\n4. Test your assumptions with real user behavior\n\nThe companies I've studied that cracked PMF all had one thing in common - they were obsessed with understanding their users' problems, not just building features.\n\nHope this helps!\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "product-market fit",
+      "metrics",
+      "user research"
+    ],
+    "word_count": 207,
+    "scraped_at": "2025-09-24T21:43:07.268923"
+  },
+  {
+    "title": "The growth framework that scales",
+    "content": "Today's deep dive: sustainable growth frameworks that actually work.\n\nAfter analyzing 100+ high-growth companies, here's the pattern I see:\n\n**The Growth Triangle:**\n1. **Retention foundation** - Fix the leaky bucket first\n2. **Product-led growth** - Build sharing into the core experience  \n3. **Channel diversification** - Never rely on one acquisition source\n\n**Retention comes first**\nI can't stress this enough. If users aren't sticking around, all the acquisition in the world won't help. The best growth teams I know spend 70% of their time on retention.\n\n**Metrics that matter:**\n• Day 1, 7, 30 retention cohorts\n• Time to value (how long until first \"aha\"?)\n• Feature adoption rates\n• Net revenue retention (for B2B)\n\n**The playbook:**\nWeek 1-2: Audit your funnel, find the biggest leaks\nWeek 3-4: Talk to churned users, understand why they left\nWeek 5-6: Ship retention improvements\nWeek 7-8: Measure impact, iterate\n\n**Channel strategy:**\nDon't put all eggs in one basket. The companies that last build 3-5 sustainable channels:\n- SEO/Content\n- Paid acquisition  \n- Referrals/Word-of-mouth\n- Partnerships\n- Sales (for B2B)\n\n**Common mistakes:**\n- Optimizing for vanity metrics (downloads, signups)\n- Scaling broken unit economics\n- Ignoring cohort analysis\n- Growth hacking without sustainable foundations\n\nRemember: Growth is a system, not a tactic.\n\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "growth",
+      "retention",
+      "metrics",
+      "strategy"
+    ],
+    "word_count": 208,
+    "scraped_at": "2025-09-24T21:43:07.268943"
+  },
+  {
+    "title": "User onboarding that actually works",
+    "content": "Great question! This is something I see a lot of product teams struggling with.\n\nAfter studying 50+ successful onboarding flows, here's what actually works:\n\n**The 3-step framework:**\n1. **Show immediate value** - Don't make users work for their first win\n2. **Progressive disclosure** - Reveal features as users are ready\n3. **Contextual guidance** - Help appears when and where it's needed\n\n**What high-converting onboarding looks like:**\n• Time to first value: <2 minutes\n• Setup completion rate: >80%\n• Day 7 activation rate: >40%\n• Support tickets during onboarding: <5%\n\n**The biggest mistakes:**\n- Feature tours that show everything at once\n- Asking for too much information upfront\n- Generic welcome emails instead of behavioral triggers\n- No measurement of onboarding effectiveness\n\n**Next steps:**\n- Map your user's journey to first value\n- Identify and remove friction points\n- A/B test your onboarding flow\n\nHope this helps!\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "onboarding",
+      "user experience",
+      "conversion"
+    ],
+    "word_count": 148,
+    "scraped_at": "2025-09-24T21:43:07.268945"
+  },
+  {
+    "title": "Building viral loops that actually work",
+    "content": "From my experience studying high-growth companies:\n\nVirality isn't about tricks - it's about creating genuine value for both the sharer and receiver.\n\n**The viral loop framework:**\n1. **Motivation to share** - Users get real benefit from sharing\n2. **Friction-free sharing** - Make it dead simple to share\n3. **Value for recipient** - The person receiving gets immediate value\n4. **Conversion optimization** - Turn recipients into active users\n\n**Viral coefficient benchmarks:**\n• Consumer social: 0.15-0.25\n• B2B SaaS: 0.05-0.15  \n• Marketplaces: 0.10-0.30\n• Gaming: 0.20-0.40\n\n**What works:**\n- Content creation tools (users share their creations)\n- Collaboration features (users invite team members)\n- Social proof elements (leaderboards, achievements)\n- Referral programs with mutual benefits\n\n**What doesn't work:**\n- Forced sharing without user benefit\n- Complex referral programs\n- Asking for shares too early in user journey\n\n**Next steps:**\n- Identify natural sharing moments in your product\n- Test different sharing incentives\n- Measure and optimize your viral loops\n\nHope this helps!\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "viral growth",
+      "referrals",
+      "user acquisition"
+    ],
+    "word_count": 161,
+    "scraped_at": "2025-09-24T21:43:07.268947"
+  },
+  {
+    "title": "Marketplace dynamics and network effects",
+    "content": "Great question! This is something I see a lot of marketplace founders struggling with.\n\nAfter analyzing 30+ successful marketplaces, here's the pattern:\n\n**The chicken-and-egg solution:**\n1. **Start with supply** - It's usually easier to get suppliers than demand\n2. **Create initial demand** - Be the first customer yourself\n3. **Focus on one geographic market** - Don't spread thin early on\n4. **Build density before expanding** - Dominate locally first\n\n**Key metrics for marketplaces:**\n• Liquidity: % of listings that get a transaction\n• Take rate: % of GMV you capture as revenue\n• Repeat usage: % of users who return monthly\n• Supply/demand balance: Ratio that maintains quality\n\n**Network effects playbook:**\n- Data network effects: More users = better recommendations\n- Social network effects: More users = more connections\n- Marketplace network effects: More supply = more choice for demand\n\n**Common mistakes:**\n- Launching in too many markets at once\n- Optimizing for GMV instead of liquidity\n- Not investing enough in trust and safety\n- Ignoring supply-side experience\n\n**Next steps:**\n- Define your core loop and measure it religiously\n- Focus on one market until you achieve liquidity\n- Build tools that make your supply side more successful\n\nHope this helps!\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "marketplaces",
+      "network effects",
+      "platform strategy"
+    ],
+    "word_count": 203,
+    "scraped_at": "2025-09-24T21:43:07.268949"
+  },
+  {
+    "title": "Feature prioritization frameworks that work",
+    "content": "From my experience studying high-growth companies:\n\nThe best product teams don't just build features - they solve user problems systematically.\n\n**The RICE framework (my go-to):**\n• **Reach**: How many users will this impact?\n• **Impact**: How much will this improve the user experience?\n• **Confidence**: How sure are you this will work?\n• **Effort**: How much time will this take to build?\n\nScore: (Reach × Impact × Confidence) ÷ Effort\n\n**Other frameworks worth considering:**\n- Kano Model: Must-haves vs. delighters\n- Value vs. Complexity: 2×2 matrix plotting\n- MoSCoW: Must have, Should have, Could have, Won't have\n\n**The prioritization process:**\n1. Collect all feature requests and ideas\n2. Score each using your chosen framework\n3. Consider strategic alignment and dependencies\n4. Validate with user research before building\n\n**What doesn't work:**\n- Building features because competitors have them\n- Prioritizing based on loudest customer requests\n- Not considering technical debt and maintenance\n\n**Next steps:**\n- Choose one framework and stick with it\n- Involve your team in the scoring process\n- Review and adjust priorities monthly\n\nHope this helps!\nLenny",
+    "source": "newsletter",
+    "url": "https://lennysnewsletter.com",
+    "date": "2024",
+    "celebrity": "lenny",
+    "topic_tags": [
+      "feature prioritization",
+      "product management",
+      "frameworks"
+    ],
+    "word_count": 179,
+    "scraped_at": "2025-09-24T21:43:07.268951"
+  }
+]

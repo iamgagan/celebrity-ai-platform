@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG-UI - Celebrity Persona System</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .message-animation {
+            animation: slideInUp 0.3s ease-out;
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .typing-dots {
+            display: inline-flex;
+            gap: 2px;
+        }
+        .typing-dots span {
+            height: 4px;
+            width: 4px;
+            background: #6b7280;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        .typing-dots span:nth-child(1) { animation-delay: 0s; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: scale(1); opacity: 0.5; }
+            30% { transform: scale(1.2); opacity: 1; }
+        }
+        .agent-card {
+            transition: all 0.2s ease;
+        }
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .agent-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(145deg, #f0f4ff 0%, #e0e7ff 100%);
+        }
+        .chat-container {
+            height: calc(100vh - 120px);
+        }
+        .messages-area {
+            height: calc(100% - 140px);
+        }
+        .mode-indicator {
+            background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+        }
+        .mode-indicator.collaborative {
+            background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        .mode-indicator.debate {
+            background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold">🔥 AG-UI Celebrity System</h1>
+                    <div class="mode-indicator individual px-3 py-1 rounded-full text-sm font-medium" id="modeIndicator">
+                        <i class="fas fa-user mr-1"></i>
+                        <span id="modeText">Individual Chat</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="connection-status" id="connectionStatus">
+                        <i class="fas fa-circle text-green-400 mr-1"></i>
+                        <span class="text-sm">Connected</span>
+                    </div>
+                    <button onclick="location.href='/'" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-home mr-2"></i>REST Mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Mode Selection -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Response Mode</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="mode" value="individual" class="text-purple-600" checked>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-user text-purple-600"></i>
+                                <span>Individual Expert</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="mode" value="collaborative" class="text-blue-600">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-handshake text-blue-600"></i>
+                                <span>Collaborative Discussion</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="mode" value="debate" class="text-yellow-600">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-comments text-yellow-600"></i>
+                                <span>Expert Debate</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Agent Selection -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">Celebrity Experts</h3>
+                    <div id="agentList" class="space-y-3">
+                        <!-- Agents will be populated here -->
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t">
+                        <button id="selectAllAgents" class="text-sm text-purple-600 hover:text-purple-800">
+                            <i class="fas fa-check-double mr-1"></i>Select All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-lg shadow-lg chat-container">
+                    <!-- Chat Header -->
+                    <div class="border-b px-6 py-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-xl font-semibold" id="chatTitle">Celebrity AI Chat</h2>
+                                <p class="text-gray-600" id="chatSubtitle">Ask anything and get expert advice</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div id="activeAgents" class="flex -space-x-2">
+                                    <!-- Active agent avatars will appear here -->
+                                </div>
+                                <button id="clearChat" class="text-gray-400 hover:text-gray-600 p-2">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages-area overflow-y-auto p-6" id="messagesArea">
+                        <div id="messagesList" class="space-y-4">
+                            <!-- Welcome message -->
+                            <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        AI
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-purple-900">Welcome to AG-UI!</h4>
+                                        <p class="text-purple-800 mt-1">
+                                            Real-time chat with celebrity AI experts. Choose your mode and start the conversation!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div id="typingIndicator" class="hidden">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg px-4 py-3">
+                                    <div class="typing-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="border-t p-6">
+                        <div class="flex items-end space-x-4">
+                            <div class="flex-1">
+                                <textarea 
+                                    id="messageInput" 
+                                    placeholder="Ask your question or share your thoughts..."
+                                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                                    rows="2"
+                                ></textarea>
+                            </div>
+                            <button 
+                                id="sendButton"
+                                class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2 flex justify-between items-center text-sm text-gray-500">
+                            <div id="selectedAgentsDisplay">
+                                Smart routing active
+                            </div>
+                            <div>
+                                Press Enter to send
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class AGUIChat {
+            constructor() {
+                this.socket = io();
+                this.currentMode = 'individual';
+                this.selectedAgents = new Set();
+                this.agents = [];
+                this.isConnected = false;
+                
+                this.initializeSocket();
+                this.initializeUI();
+                this.bindEvents();
+            }
+
+            initializeSocket() {
+                this.socket.on('connect', () => {
+                    console.log('🔌 Connected to AG-UI server');
+                    this.isConnected = true;
+                    this.updateConnectionStatus(true);
+                });
+
+                this.socket.on('disconnect', () => {
+                    console.log('🔌 Disconnected from AG-UI server');
+                    this.isConnected = false;
+                    this.updateConnectionStatus(false);
+                });
+
+                this.socket.on('agents_list', (agents) => {
+                    console.log('📋 Received agents list:', agents);
+                    this.agents = agents;
+                    this.renderAgentList();
+                });
+
+                this.socket.on('connection_status', (data) => {
+                    console.log('✅ Connection status:', data);
+                });
+
+                this.socket.on('typing_start', (data) => {
+                    this.showTypingIndicator();
+                });
+
+                this.socket.on('typing_stop', (data) => {
+                    this.hideTypingIndicator();
+                });
+
+                this.socket.on('agent_response', (data) => {
+                    this.addMessage(data.message, 'agent', {
+                        name: data.agent_name,
+                        method: data.method,
+                        timestamp: data.timestamp,
+                        mode: data.mode
+                    });
+                    this.hideTypingIndicator();
+                });
+
+                this.socket.on('collaborative_response', (data) => {
+                    this.addMessage(data.message, 'collaborative', {
+                        participants: data.participants,
+                        timestamp: data.timestamp,
+                        mode: data.mode
+                    });
+                    this.hideTypingIndicator();
+                });
+
+                this.socket.on('debate_response', (data) => {
+                    this.addMessage(data.message, 'debate', {
+                        participants: data.participants,
+                        timestamp: data.timestamp,
+                        mode: data.mode
+                    });
+                    this.hideTypingIndicator();
+                });
+
+                this.socket.on('error', (data) => {
+                    console.error('❌ Socket error:', data);
+                    this.addMessage(`Error: ${data.error}`, 'error');
+                    this.hideTypingIndicator();
+                });
+            }
+
+            initializeUI() {
+                // Mode selection
+                const modeRadios = document.querySelectorAll('input[name="mode"]');
+                modeRadios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        this.currentMode = e.target.value;
+                        this.updateModeIndicator();
+                        this.updateChatTitle();
+                    });
+                });
+
+                // Send button and input
+                const sendButton = document.getElementById('sendButton');
+                const messageInput = document.getElementById('messageInput');
+
+                sendButton.addEventListener('click', () => this.sendMessage());
+                messageInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+
+                // Clear chat
+                document.getElementById('clearChat').addEventListener('click', () => {
+                    document.getElementById('messagesList').innerHTML = '';
+                });
+
+                // Select all agents
+                document.getElementById('selectAllAgents').addEventListener('click', () => {
+                    this.toggleSelectAllAgents();
+                });
+            }
+
+            bindEvents() {
+                // Any additional event bindings
+            }
+
+            renderAgentList() {
+                const agentList = document.getElementById('agentList');
+                agentList.innerHTML = '';
+
+                this.agents.forEach(agent => {
+                    const agentCard = document.createElement('div');
+                    agentCard.className = 'agent-card bg-gray-50 border-2 border-gray-200 rounded-lg p-3 cursor-pointer';
+                    agentCard.dataset.agentId = agent.id;
+                    
+                    agentCard.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                ${agent.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-medium text-gray-900 truncate">${agent.name}</h4>
+                                <p class="text-sm text-gray-500 truncate">
+                                    ${agent.expertise.slice(0, 2).join(', ')}
+                                    ${agent.expertise.length > 2 ? '...' : ''}
+                                </p>
+                            </div>
+                            <div class="agent-checkbox">
+                                <input type="checkbox" class="text-purple-600 rounded" ${this.selectedAgents.has(agent.id) ? 'checked' : ''}>
+                            </div>
+                        </div>
+                    `;
+                    
+                    agentCard.addEventListener('click', (e) => {
+                        if (e.target.type !== 'checkbox') {
+                            const checkbox = agentCard.querySelector('input[type="checkbox"]');
+                            checkbox.checked = !checkbox.checked;
+                        }
+                        this.toggleAgentSelection(agent.id);
+                    });
+                    
+                    agentList.appendChild(agentCard);
+                });
+            }
+
+            toggleAgentSelection(agentId) {
+                const card = document.querySelector(`[data-agent-id="${agentId}"]`);
+                
+                if (this.selectedAgents.has(agentId)) {
+                    this.selectedAgents.delete(agentId);
+                    card.classList.remove('selected');
+                } else {
+                    this.selectedAgents.add(agentId);
+                    card.classList.add('selected');
+                }
+                
+                this.updateSelectedAgentsDisplay();
+            }
+
+            toggleSelectAllAgents() {
+                const allSelected = this.selectedAgents.size === this.agents.length;
+                
+                if (allSelected) {
+                    this.selectedAgents.clear();
+                    document.querySelectorAll('.agent-card').forEach(card => {
+                        card.classList.remove('selected');
+                        card.querySelector('input[type="checkbox"]').checked = false;
+                    });
+                } else {
+                    this.agents.forEach(agent => this.selectedAgents.add(agent.id));
+                    document.querySelectorAll('.agent-card').forEach(card => {
+                        card.classList.add('selected');
+                        card.querySelector('input[type="checkbox"]').checked = true;
+                    });
+                }
+                
+                this.updateSelectedAgentsDisplay();
+            }
+
+            updateSelectedAgentsDisplay() {
+                const display = document.getElementById('selectedAgentsDisplay');
+                
+                if (this.selectedAgents.size === 0) {
+                    display.textContent = 'Smart routing active';
+                } else {
+                    const selectedNames = Array.from(this.selectedAgents).map(id => 
+                        this.agents.find(a => a.id === id)?.name
+                    ).filter(Boolean);
+                    display.textContent = `Selected: ${selectedNames.join(', ')}`;
+                }
+            }
+
+            updateModeIndicator() {
+                const indicator = document.getElementById('modeIndicator');
+                const text = document.getElementById('modeText');
+                
+                indicator.className = `mode-indicator ${this.currentMode} px-3 py-1 rounded-full text-sm font-medium`;
+                
+                const modes = {
+                    individual: { icon: 'fas fa-user', text: 'Individual Chat' },
+                    collaborative: { icon: 'fas fa-handshake', text: 'Collaborative Discussion' },
+                    debate: { icon: 'fas fa-comments', text: 'Expert Debate' }
+                };
+                
+                const mode = modes[this.currentMode];
+                indicator.innerHTML = `<i class="${mode.icon} mr-1"></i><span>${mode.text}</span>`;
+            }
+
+            updateChatTitle() {
+                const title = document.getElementById('chatTitle');
+                const subtitle = document.getElementById('chatSubtitle');
+                
+                const titles = {
+                    individual: { title: 'Individual Expert Chat', subtitle: 'One-on-one with celebrity AI' },
+                    collaborative: { title: 'Collaborative Discussion', subtitle: 'Multiple experts building on each other' },
+                    debate: { title: 'Expert Debate', subtitle: 'Different perspectives on your topic' }
+                };
+                
+                const currentTitle = titles[this.currentMode];
+                title.textContent = currentTitle.title;
+                subtitle.textContent = currentTitle.subtitle;
+            }
+
+            sendMessage() {
+                const input = document.getElementById('messageInput');
+                const message = input.value.trim();
+                
+                if (!message) return;
+                if (!this.isConnected) {
+                    this.addMessage('Not connected to server', 'error');
+                    return;
+                }
+
+                // Add user message
+                this.addMessage(message, 'user');
+                input.value = '';
+
+                // Send to server
+                const data = {
+                    message: message,
+                    mode: this.currentMode,
+                    participants: Array.from(this.selectedAgents)
+                };
+
+                this.socket.emit('send_message', data);
+            }
+
+            addMessage(content, type, meta = {}) {
+                const messagesList = document.getElementById('messagesList');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-animation';
+
+                const timestamp = meta.timestamp || new Date().toISOString();
+                const timeString = new Date(timestamp).toLocaleTimeString();
+
+                if (type === 'user') {
+                    messageDiv.innerHTML = `
+                        <div class="flex justify-end">
+                            <div class="max-w-xs lg:max-w-md bg-purple-600 text-white rounded-lg px-4 py-2">
+                                <p>${content}</p>
+                                <p class="text-xs text-purple-200 mt-1">${timeString}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'agent') {
+                    messageDiv.innerHTML = `
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center text-white text-sm">
+                                ${meta.name?.split(' ').map(n => n[0]).join('').slice(0, 2) || 'AI'}
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-gray-100 rounded-lg px-4 py-3">
+                                    <div class="prose prose-sm max-w-none">
+                                        ${content.replace(/\n/g, '<br>')}
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">
+                                    ${meta.name} • ${meta.method} • ${timeString}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                } else if (type === 'collaborative' || type === 'debate') {
+                    const bgColor = type === 'collaborative' ? 'bg-blue-50 border-blue-200' : 'bg-yellow-50 border-yellow-200';
+                    const icon = type === 'collaborative' ? 'fas fa-handshake' : 'fas fa-comments';
+                    
+                    messageDiv.innerHTML = `
+                        <div class="${bgColor} border rounded-lg p-4">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <i class="${icon} text-lg"></i>
+                                <h4 class="font-semibold">
+                                    ${type === 'collaborative' ? 'Collaborative Discussion' : 'Expert Debate'}
+                                </h4>
+                                <span class="text-sm text-gray-500">
+                                    ${meta.participants?.join(', ') || ''}
+                                </span>
+                            </div>
+                            <div class="prose prose-sm max-w-none">
+                                ${content.replace(/\n/g, '<br>')}
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">${timeString}</p>
+                        </div>
+                    `;
+                } else if (type === 'error') {
+                    messageDiv.innerHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                <span class="text-red-800">${content}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                messagesList.appendChild(messageDiv);
+                messagesList.scrollTop = messagesList.scrollHeight;
+            }
+
+            showTypingIndicator() {
+                document.getElementById('typingIndicator').classList.remove('hidden');
+                const messagesArea = document.getElementById('messagesArea');
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }
+
+            hideTypingIndicator() {
+                document.getElementById('typingIndicator').classList.add('hidden');
+            }
+
+            updateConnectionStatus(connected) {
+                const status = document.getElementById('connectionStatus');
+                if (connected) {
+                    status.innerHTML = '<i class="fas fa-circle text-green-400 mr-1"></i><span class="text-sm">Connected</span>';
+                } else {
+                    status.innerHTML = '<i class="fas fa-circle text-red-400 mr-1"></i><span class="text-sm">Disconnected</span>';
+                }
+            }
+        }
+
+        // Initialize AG-UI when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.aguiChat = new AGUIChat();
+        });
+    </script>
+</body>
+</html>

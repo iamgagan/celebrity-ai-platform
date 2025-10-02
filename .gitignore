@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# ChromaDB / Vector Database
+data/rag_db/
+*.chroma
+
+# MCP Memory Storage
+data/mcp_memory/
+
+# Session Storage
+data/sessions/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation (keep essential only)
+ACTIVE_FILES_ANALYSIS.md
+DATA_ANALYSIS.md
+WARP.md
+CLAUDE.md
+CLAUDE_AGENTIC.md
+DEPENDENCIES_AUDIT.md
+DEPENDENCIES_SUMMARY.md
+FINAL_SETUP_GUIDE.md
+IMPLEMENTATION_SUMMARY.md
+PROJECT_STRUCTURE.md
+QUICKSTART.md
+README_AGENTIC.md
+README_START_HERE.md
+RESPONSE_FLOW.md
+ROUTING_EXPLAINED.md
+ROUTING_UPGRADE_SUMMARY.md
+STATUS.md
+SUCCESS_REPORT.md
+
+# Old/Deprecated Files
+celebrity_system.py
+web_app.py
+web_app_enhanced.py
+main.py
+requirements.txt
+src/
+
+# System Files
+.DS_Store
+Thumbs.db

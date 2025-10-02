@@ -1,0 +1,97 @@
+# ============================================================================
+# CELEBRITY AI PLATFORM - REQUIREMENTS
+# ============================================================================
+# Hybrid Pydantic AI + LangGraph Agentic System
+# Python >= 3.11 required
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Core Agentic AI Frameworks
+# ----------------------------------------------------------------------------
+pydantic-ai>=0.0.14              # Main agent framework
+pydantic>=2.10.0                 # Data validation (required by pydantic-ai)
+typing-extensions>=4.12.0        # Type hints compatibility
+
+langgraph>=0.2.45                # State machine orchestration
+langchain>=0.3.0                 # Supporting utilities
+langchain-core>=0.3.0            # Core abstractions
+langchain-openai>=0.3.0          # OpenAI integration
+langchain-community>=0.3.0       # Community tools
+langsmith>=0.1.0                 # Tracing and debugging
+
+# ----------------------------------------------------------------------------
+# LLM Provider
+# ----------------------------------------------------------------------------
+openai>=1.65.0                   # OpenAI API client (pydantic-ai compatible)
+
+# ----------------------------------------------------------------------------
+# Vector RAG System
+# ----------------------------------------------------------------------------
+chromadb>=0.5.0                  # Vector database
+sentence-transformers>=2.2.2     # Embedding generation (requires PyTorch >= 2.1)
+numpy>=1.26.0,<2.0              # Numerical operations (compatibility constraint)
+scipy>=1.10.0                    # Scientific computing
+
+# ----------------------------------------------------------------------------
+# Web Framework
+# ----------------------------------------------------------------------------
+fastapi>=0.104.0                 # REST API framework
+uvicorn[standard]>=0.24.0        # ASGI server
+jinja2>=3.1.0                    # Template rendering (for web UI)
+python-socketio>=5.9.0           # WebSocket support (optional)
+python-engineio>=4.7.1           # Engine.IO protocol (optional)
+
+# ----------------------------------------------------------------------------
+# Model Context Protocol (MCP)
+# ----------------------------------------------------------------------------
+mcp>=1.0.0                       # MCP SDK for Python
+aiohttp>=3.9.0                   # Async HTTP client for MCP
+feedparser>=6.0.10               # RSS/Newsletter parsing for custom MCP servers
+
+# ----------------------------------------------------------------------------
+# Utilities
+# ----------------------------------------------------------------------------
+python-dotenv>=0.19.0            # Environment variable management
+requests>=2.28.0                 # HTTP client
+beautifulsoup4>=4.11.0           # HTML parsing (for content scraping)
+
+# ----------------------------------------------------------------------------
+# Optional: Enhanced Features
+# ----------------------------------------------------------------------------
+tiktoken>=0.5.0                  # Token counting (for cost estimation)
+# feedparser>=6.0.10             # RSS feed parsing (uncomment if needed)
+# pypdf>=3.17.0                  # PDF extraction (uncomment if needed)
+# python-docx>=0.8.11            # Word docs (uncomment if needed)
+# markdown>=3.5.0                # Markdown processing (uncomment if needed)
+
+# ----------------------------------------------------------------------------
+# Development & Testing
+# ----------------------------------------------------------------------------
+pytest>=7.4.0                    # Testing framework
+black>=23.0.0                    # Code formatting
+# flake8>=6.0.0                  # Linting (uncomment if needed)
+
+# ============================================================================
+# INSTALLATION NOTES
+# ============================================================================
+#
+# 1. VIRTUAL ENVIRONMENT RECOMMENDED
+#    python3.11 -m venv celebrity_ai_env
+#    source celebrity_ai_env/bin/activate
+#
+# 2. INSTALL ALL DEPENDENCIES
+#    pip install -r requirements_rag.txt
+#
+# 3. CRITICAL REQUIREMENTS
+#    - Python >= 3.11 (for type hints)
+#    - PyTorch >= 2.1 (installed automatically with sentence-transformers)
+#    - NumPy < 2.0 (for scipy compatibility)
+#
+# 4. ENVIRONMENT VARIABLES
+#    export OPENAI_API_KEY=your_key_here
+#    Or add to .env file
+#
+# 5. VERIFY INSTALLATION
+#    python -c "import pydantic_ai, langgraph, chromadb; print('✅ All OK')"
+#
+# ============================================================================

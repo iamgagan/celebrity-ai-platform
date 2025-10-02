@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Celebrity System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .agent-selector {
+            margin-bottom: 30px;
+        }
+        
+        .agent-selector h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .agent-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .agent-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .agent-card.active {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .agent-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .agent-expertise {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .stats h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        
+        .chat-header {
+            background: #667eea;
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .chat-header h2 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+        }
+        
+        .message.user {
+            text-align: right;
+        }
+        
+        .message-content {
+            display: inline-block;
+            padding: 15px 20px;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .message.user .message-content {
+            background: #667eea;
+            color: white;
+        }
+        
+        .message.agent .message-content {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #e9ecef;
+        }
+        
+        .message-meta {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .input-area {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        
+        .input-group input:focus {
+            border-color: #667eea;
+        }
+        
+        .send-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .send-btn:hover:not(:disabled) {
+            background: #5a6fd8;
+            transform: translateY(-1px);
+        }
+        
+        .send-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .welcome-message h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+                padding: 20px;
+            }
+            
+            .agent-card {
+                display: inline-block;
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Smart Celebrity System</h1>
+            <p>Chat with AI versions of Lenny Rachitsky, Paul Graham, and Naval Ravikant</p>
+            <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center;">
+                <div style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 25px; color: white; font-weight: bold;">
+                    📋 REST API Mode
+                </div>
+                <a href="/agui" style="background: rgba(255,255,255,0.9); color: #333; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; transition: all 0.2s ease;" onmouseover="this.style.background='white'" onmouseout="this.style.background='rgba(255,255,255,0.9)'">
+                    🔥 Try AG-UI Mode
+                </a>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="agent-selector">
+                    <h3>Select Celebrity Mentor</h3>
+                    <div class="agent-card active" data-agent="auto">
+                        <div class="agent-name">🎯 Smart Routing</div>
+                        <div class="agent-expertise">Auto-selects best expert</div>
+                    </div>
+                    <div class="agent-card" data-agent="panel">
+                        <div class="agent-name">🎭 Panel Discussion</div>
+                        <div class="agent-expertise">Multi-expert collaboration</div>
+                    </div>
+                    <div class="agent-card" data-agent="debate">
+                        <div class="agent-name">🔥 Celebrity Debate</div>
+                        <div class="agent-expertise">Experts argue different sides</div>
+                    </div>
+                    {% for agent in agents %}
+                    <div class="agent-card" data-agent="{{ agent.id }}">
+                        <div class="agent-name">{{ agent.name }}</div>
+                        <div class="agent-expertise">{{ agent.expertise|join(', ') }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="stats">
+                    <h3>System Stats</h3>
+                    <div id="stats-content">
+                        <div class="loading">Loading stats...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h2 id="current-agent">Smart Routing Active</h2>
+                    <p id="agent-description">System will route your questions to the most relevant expert</p>
+                </div>
+                
+                <div class="messages" id="messages">
+                    <div class="welcome-message">
+                        <h3>👋 Welcome to Smart Celebrity Chat!</h3>
+                        <p>Ask anything and get intelligent responses from AI versions of top experts.</p>
+                        <p><strong>Try asking:</strong></p>
+                        <ul style="list-style: none; margin-top: 15px;">
+                            <li>• "How do I measure product-market fit?"</li>
+                            <li>• "What makes a successful startup?"</li>
+                            <li>• "How should I think about wealth creation?"</li>
+                            <li>• "Help" - See what each expert can help with</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>🎭 Panel Features:</strong></p>
+                        <ul style="list-style: none; margin-top: 10px;">
+                            <li>• <strong>Panel Discussion:</strong> All experts collaborate</li>
+                            <li>• <strong>Celebrity Debate:</strong> Experts argue different sides</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <div class="input-group">
+                        <input type="text" id="message-input" placeholder="Ask anything..." />
+                        <button class="send-btn" id="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedAgent = 'auto';
+        let isLoading = false;
+        
+        // Agent descriptions
+        const agentDescriptions = {
+            'auto': 'System will route your questions to the most relevant expert',
+            'panel': 'All experts collaborate to build comprehensive answers together',
+            'debate': 'Experts debate different perspectives on controversial topics',
+            'lenny': 'Product management expert focusing on growth, marketplaces, and building great products',
+            'paul': 'Y Combinator co-founder with insights on startups, programming, and first-principles thinking',
+            'naval': 'Entrepreneur and philosopher focused on wealth creation, happiness, and life optimization'
+        };
+        
+        // Agent names
+        const agentNames = {
+            'auto': 'Smart Routing Active',
+            'panel': 'Panel Discussion Mode',
+            'debate': 'Celebrity Debate Mode',
+            'lenny': 'Lenny Rachitsky',
+            'paul': 'Paul Graham', 
+            'naval': 'Naval Ravikant'
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            setupEventListeners();
+        });
+        
+        function setupEventListeners() {
+            // Agent selection
+            document.querySelectorAll('.agent-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    selectedAgent = this.dataset.agent;
+                    updateChatHeader();
+                });
+            });
+            
+            // Send message
+            document.getElementById('send-btn').addEventListener('click', sendMessage);
+            document.getElementById('message-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+        
+        function updateChatHeader() {
+            document.getElementById('current-agent').textContent = agentNames[selectedAgent];
+            document.getElementById('agent-description').textContent = agentDescriptions[selectedAgent];
+        }
+        
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                let statsHtml = '';
+                stats.agents.forEach(agent => {
+                    const status = agent.llm_available ? '🤖' : '💡';
+                    statsHtml += `
+                        <div class="stat-item">
+                            <span>${agent.name.split(' ')[0]}</span>
+                            <span>${agent.total_chunks} chunks ${status}</span>
+                        </div>
+                    `;
+                });
+                
+                statsHtml += `
+                    <div class="stat-item" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e9ecef;">
+                        <span><strong>Total</strong></span>
+                        <span><strong>${stats.total_chunks} chunks</strong></span>
+                    </div>
+                `;
+                
+                document.getElementById('stats-content').innerHTML = statsHtml;
+            } catch (error) {
+                document.getElementById('stats-content').innerHTML = '<div style="color: red;">Failed to load stats</div>';
+            }
+        }
+        
+        async function sendMessage() {
+            const messageInput = document.getElementById('message-input');
+            const message = messageInput.value.trim();
+            
+            if (!message || isLoading) return;
+            
+            isLoading = true;
+            updateSendButton();
+            
+            // Add user message to chat
+            addMessage('user', message);
+            messageInput.value = '';
+            
+            try {
+                let response;
+                let result;
+                
+                if (selectedAgent === 'panel' || selectedAgent === 'debate') {
+                    // Panel discussion or debate
+                    const sessionType = selectedAgent === 'debate' ? 'debate' : 'collaboration';
+                    
+                    response = await fetch('/api/panel', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            question: message,
+                            session_type: sessionType
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    result = await response.json();
+                    
+                    // Add panel discussion results
+                    addMessage('agent', result.summary, {
+                        agent_name: sessionType === 'debate' ? 'Celebrity Debate' : 'Panel Discussion',
+                        generation_method: 'Multi-Agent ' + (sessionType === 'debate' ? 'Debate' : 'Collaboration'),
+                        timestamp: result.timestamp
+                    });
+                    
+                } else {
+                    // Single agent response
+                    const requestBody = {
+                        message: message
+                    };
+                    
+                    if (selectedAgent !== 'auto') {
+                        requestBody.agent = selectedAgent;
+                    }
+                    
+                    response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(requestBody)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    result = await response.json();
+                    
+                    // Add agent response to chat
+                    addMessage('agent', result.response, {
+                        agent_name: result.agent_name,
+                        generation_method: result.generation_method,
+                        timestamp: result.timestamp
+                    });
+                }
+                
+            } catch (error) {
+                addMessage('agent', `Sorry, I encountered an error: ${error.message}`, {
+                    agent_name: 'System',
+                    generation_method: 'Error',
+                    timestamp: new Date().toISOString()
+                });
+            } finally {
+                isLoading = false;
+                updateSendButton();
+            }
+        }
+        
+        function addMessage(type, content, meta = null) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            let metaHtml = '';
+            if (meta) {
+                const time = new Date(meta.timestamp).toLocaleTimeString();
+                metaHtml = `<div class="message-meta">${meta.agent_name} • ${meta.generation_method} • ${time}</div>`;
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">${content.replace(/\n/g, '<br>')}</div>
+                ${metaHtml}
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Remove welcome message if it exists
+            const welcomeMessage = messagesContainer.querySelector('.welcome-message');
+            if (welcomeMessage) {
+                welcomeMessage.remove();
+            }
+        }
+        
+        function updateSendButton() {
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = isLoading;
+            sendBtn.textContent = isLoading ? 'Sending...' : 'Send';
+        }
+    </script>
+</body>
+</html>

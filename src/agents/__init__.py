@@ -1,1 +1,0 @@
-# Celebrity Persona Agents Package

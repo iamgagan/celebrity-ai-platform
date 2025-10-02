@@ -1,124 +1,272 @@
-# Celebrity Persona Multi-Agent System
+# 🎭 Celebrity AI Advisory Platform
 
-A sophisticated multi-agent system for creating engaging AI interactions with celebrity/influencer personas. Each agent embodies the expertise, communication style, and decision-making patterns of specific public figures.
+**The world's first authentic celebrity AI advisory platform** - Get personalized advice from AI versions of Lenny Rachitsky, Paul Graham, and Naval Ravikant.
 
-## 🎭 Current Personas
+Built with **Pydantic AI**, **LangGraph**, and **Model Context Protocol (MCP)** for intelligent multi-agent collaboration.
 
-- **Lenny Rachitsky** - Product & Growth Expert
-  - Specializes in: Product management, growth strategies, marketplaces, startups
-  - Style: Pragmatic, data-driven, newsletter-format responses with actionable insights
+---
 
-- **Matthew McConaughey** *(Planned)*
-  - Specializes in: Philosophy, life wisdom, storytelling
-  - Style: Folksy, principle-driven, authentic
+## ✨ Features
+
+### 🧠 **3 Celebrity AI Agents**
+- **Lenny Rachitsky** - Product Management Expert
+- **Paul Graham** - Y Combinator Co-founder & Philosopher
+- **Naval Ravikant** - Entrepreneur & Investor
+
+### 🤝 **Multiple Collaboration Modes**
+- **Single Agent** - Get advice from one expert
+- **Panel Discussion** - Collaborative insights from all 3 agents
+- **Debate Mode** - Watch experts debate different perspectives
+
+### 🔍 **Intelligent Features**
+- **Semantic Routing** - Automatically routes queries to the most relevant expert (85%+ accuracy)
+- **Vector RAG** - 75 knowledge chunks from real writings/podcasts
+- **MCP Integration** - Real-time web search, newsletter access, cross-conversation memory
+- **Session Memory** - Maintains context across conversations
+
+---
 
 ## 🏗️ Architecture
 
-```
-Celebrity Persona System
-├── Agent Framework
-│   ├── Base Agent Class (common reasoning & memory)
-│   ├── Persona Layer (celebrity-specific traits)
-│   └── Agent Router (intelligent query routing)
-├── Knowledge Bases
-│   ├── Published content (books, articles)
-│   ├── Podcast transcripts
-│   └── Social media archives
-└── Behavioral Modeling
-    ├── Speaking patterns
-    ├── Decision-making styles
-    └── Core values & expertise
-```
+\`\`\`
+┌─────────────────────────────────────────────┐
+│           User Query                         │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│    LangGraph Orchestrator                    │
+│    ├─ Semantic Router (Embeddings)          │
+│    ├─ MCP Manager (Web/Newsletters/Memory)  │
+│    └─ Collaboration Modes                   │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│    Pydantic AI Agents (3 Celebrities)       │
+│    ├─ ChromaDB Vector RAG                   │
+│    ├─ 6 Tools per Agent                     │
+│    └─ Persona-Driven Responses              │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│  Unified Response (Markdown Formatted)       │
+└─────────────────────────────────────────────┘
+\`\`\`
 
-## 🚀 Quick Start
+### **Tech Stack**
+- **Backend**: FastAPI + Python 3.11
+- **Agents**: Pydantic AI (type-safe agent framework)
+- **Orchestration**: LangGraph (state machine for multi-agent workflows)
+- **Vector DB**: ChromaDB (semantic search over knowledge base)
+- **LLM**: OpenAI GPT-4o-mini
+- **Embeddings**: all-MiniLM-L6-v2 (SentenceTransformers)
+- **MCP**: Custom web search, newsletter, and memory servers
 
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-2. **Run interactive mode:**
-   ```bash
-   python main.py
-   ```
+## 🚀 Quick Start (Local Development)
 
-3. **Single query mode:**
-   ```bash
-   python main.py "How should I prioritize features in my product roadmap?"
-   ```
+### **Prerequisites**
+- Python 3.11+
+- OpenAI API key
 
-## 💬 Usage Examples
+### **Installation**
 
-**Product Questions:**
-```
-You: How do I know if I've achieved product-market fit?
-Lenny: Great question! This is something I see a lot of product teams struggling with...
-```
+\`\`\`bash
+# Clone the repository
+git clone https://github.com/iamgagan/celebrity-ai-platform.git
+cd celebrity-ai-platform
 
-**Growth Questions:**
-```
-You: What metrics should I track for user retention?
-Lenny: From my experience studying high-growth companies...
-```
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\\Scripts\\activate
 
-## 🛠️ Technical Features
+# Install dependencies
+pip install -r requirements_rag.txt
 
-- **Intelligent Routing**: Automatically selects the best persona for each query
-- **Memory System**: Agents remember conversation context and patterns
-- **Expertise Matching**: Relevance scoring based on celebrity knowledge areas
-- **Extensible Design**: Easy to add new celebrity personas
-- **Interactive & CLI Modes**: Flexible usage patterns
+# Set up environment variables
+cp .env.example .env
+# Edit .env and add your OPENAI_API_KEY
+\`\`\`
 
-## 📂 Project Structure
+### **Run the Server**
 
-```
-celebrity_persona/
-├── src/agents/          # Agent implementations
-│   ├── base_agent.py    # Abstract base class
-│   ├── agent_router.py  # Query routing logic
-│   └── lenny_agent.py   # Lenny Rachitsky implementation
-├── config/             # Agent configurations
-├── data/               # Knowledge base storage
-├── tests/              # Test suite
-├── main.py            # Application entry point
-└── requirements.txt   # Dependencies
-```
+\`\`\`bash
+python agentic_app.py
+\`\`\`
 
-## 🔮 Roadmap
+Visit **http://127.0.0.1:8000** in your browser.
 
-- [ ] Add Matthew McConaughey agent
-- [ ] Implement RAG (Retrieval Augmented Generation) with real content
-- [ ] Add conversation memory persistence
-- [ ] Create web interface
-- [ ] Integration with LLM APIs (OpenAI, Anthropic)
-- [ ] Advanced behavioral pattern matching
-- [ ] Multi-turn conversation optimization
+### **Test API**
 
-## 🧪 Development
+\`\`\`bash
+# Single agent query
+curl -X POST http://127.0.0.1:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "What is product-market fit?", "user_id": "test", "collaboration_mode": "single"}'
 
-**Run tests:**
-```bash
-pytest tests/
-```
+# Panel discussion
+curl -X POST http://127.0.0.1:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "What makes a great product?", "user_id": "test", "collaboration_mode": "panel"}'
+\`\`\`
 
-**Format code:**
-```bash
-black src/
-```
+---
 
-**Add new persona:**
-1. Create agent class inheriting from `BaseAgent`
-2. Implement persona-specific response generation
-3. Add configuration to `config/agents.json`
-4. Register in `main.py`
+## 📦 Project Structure
 
-## 📊 Features
+\`\`\`
+celebrity-ai-platform/
+├── agentic/                      # Core agentic system
+│   ├── agents/
+│   │   └── celebrity_agent.py    # Pydantic AI agents with tools
+│   ├── orchestration/
+│   │   ├── graph.py              # LangGraph orchestrator
+│   │   └── state.py              # Conversation state schema
+│   ├── rag/
+│   │   └── vector_store.py       # ChromaDB vector RAG
+│   ├── memory/
+│   │   └── memory_manager.py     # Session memory management
+│   └── mcp/                      # Model Context Protocol
+│       ├── mcp_manager.py        # MCP orchestrator
+│       ├── web_search_client.py  # Web search (DuckDuckGo/Brave/Google)
+│       ├── newsletter_server.py  # RSS feed parsing
+│       └── memory_server.py      # Cross-conversation insights
+├── templates/
+│   └── agentic.html              # Web UI
+├── data/
+│   ├── paulgraham/               # Paul Graham essays
+│   ├── rag_db/                   # ChromaDB storage (gitignored)
+│   └── raw_content/              # Source content files
+├── config/
+│   └── agents.json               # Agent configuration
+├── agentic_app.py                # FastAPI application
+├── requirements_rag.txt          # Python dependencies
+├── .env.example                  # Environment variables template
+└── README.md                     # This file
+\`\`\`
 
-- ✅ Multi-agent architecture
-- ✅ Intelligent query routing
-- ✅ Persona-specific response generation
-- ✅ Interactive chat interface
-- ✅ Memory and context management
-- ⏳ Knowledge base integration
-- ⏳ Advanced NLP capabilities
-- ⏳ Web interface
+---
+
+## 🌐 Production Deployment
+
+### **Environment Variables**
+
+\`\`\`bash
+# Required
+OPENAI_API_KEY=sk-proj-...
+
+# Optional (for enhanced MCP features)
+BRAVE_API_KEY=...              # For better web search
+GOOGLE_API_KEY=...             # Alternative web search
+GOOGLE_CX=...                  # Google Custom Search Engine ID
+\`\`\`
+
+### **Deployment with Docker**
+
+\`\`\`bash
+docker build -t celebrity-ai .
+docker run -p 8000:8000 --env-file .env celebrity-ai
+\`\`\`
+
+### **Deploy to emergent.sh / Render / Railway**
+
+1. Push code to GitHub
+2. Connect platform to your repo
+3. Set environment variables in dashboard
+4. Deploy!
+
+---
+
+## 📊 API Endpoints
+
+### **POST /api/chat**
+Main chat endpoint.
+
+**Request**:
+\`\`\`json
+{
+  "message": "Your question here",
+  "user_id": "unique_user_id",
+  "session_id": "optional_session_id",
+  "collaboration_mode": "single|panel|debate"
+}
+\`\`\`
+
+**Response**:
+\`\`\`json
+{
+  "response": "Agent response...",
+  "agent_used": "lenny_rachitsky",
+  "collaboration_mode": "single",
+  "session_id": "session_123",
+  "routing_scores": {
+    "lenny_rachitsky": 0.85,
+    "paul_graham": 0.42,
+    "naval_ravikant": 0.31
+  }
+}
+\`\`\`
+
+### **GET /api/agents**
+List all available agents with their expertise.
+
+### **GET /api/stats**
+System statistics (total agents, knowledge chunks, active sessions).
+
+### **GET /health**
+Health check endpoint.
+
+---
+
+## 🧪 Testing Examples
+
+\`\`\`bash
+# Test single agent
+curl -X POST http://localhost:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "How do I measure PMF?", "user_id": "test"}'
+
+# Test panel mode
+curl -X POST http://localhost:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "What makes a great startup?", "user_id": "test", "collaboration_mode": "panel"}'
+
+# Test debate mode
+curl -X POST http://localhost:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "Growth vs profitability?", "user_id": "test", "collaboration_mode": "debate"}'
+\`\`\`
+
+---
+
+## 📈 Scaling for Production
+
+### **Recommendations**
+1. **Vector DB**: Migrate to Pinecone/Weaviate/Qdrant
+2. **Database**: PostgreSQL for sessions/users  
+3. **Caching**: Redis for MCP results
+4. **Auth**: Implement JWT/OAuth
+5. **Monitoring**: Add Sentry for error tracking
+6. **Rate Limiting**: Per-user API limits
+7. **CDN**: For static assets
+
+---
+
+## 📝 License
+
+MIT License
+
+---
+
+## 🙏 Acknowledgments
+
+Built with **Pydantic AI**, **LangGraph**, and **MCP**
+
+Content from Lenny Rachitsky, Paul Graham, and Naval Ravikant
+
+---
+
+**Built with ❤️ by Gagan**
